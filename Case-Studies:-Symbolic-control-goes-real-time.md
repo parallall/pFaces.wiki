@@ -1,10 +1,11 @@
-More about symbolic control.
+A well-known approach to synthesize controllers enforcing such complex specifications is based on so-called symbolic models (a.k.a. discrete abstractions). A given plant (i.e. a physical process described by a set of differential equations) is approximated by a symbolic model, i.e., a system with finite state and input sets. As the model is finite, algorithmic techniques from computer science are applicable to automatically synthesize discrete controllers enforcing complex logic specifications over symbolic models. Finally, those discrete controllers (a.k.a. symbolic controllers) can be refined to
+hybrid ones enforcing the same properties over original concrete systems.
 
 The kernel [pFaces-SymbolicControl](https://github.com/mkhaled87/pFaces-SymbolicControl) runs on pFaces to synthesize, automatically, correct-by-construction embedded control software for dynamical systems. They implemented novel parallel algorithms to accelerate one common technique of symbolic control. 
 
 ## Real-time Correct-by-construction Path Planning for a Self-driving Car
 
-In the the next video, we present a demo where the tool pFaces/GB_FP is used to drive, autonomously, a car in the high way. In the first video, the car should keep the lane and provide and adaptive cruise control behaviour. pFaces/GB_FP is used here as an online synthesis engine. A simulator (namely Udacity self-driving vehicle simulator) is used to simulate and visualize the vehicle.
+In the the next video, we present a demo where the tool pFaces-SymbolicControl is used to drive, autonomously, a car in the high way. In the first video, the car should keep the lane and provide and adaptive cruise control behaviour. pFaces-SymbolicControl is used here as an online synthesis engine. A simulator (namely Udacity self-driving vehicle simulator) is used to simulate and visualize the vehicle.
 
 [![Online Self driving Car - Adaptive Cruise Control](http://img.youtube.com/vi/QYiokP8zClc/0.jpg)](https://www.youtube.com/watch?v=QYiokP8zClc "Online Self driving Car - Adaptive Cruise Control")
 
