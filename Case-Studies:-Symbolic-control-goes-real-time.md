@@ -18,10 +18,11 @@ A glue code is developed to collect the car state and sensor data and send them 
 
 
 ## Cloud-connected Online Controller Synthesis Service
-https://parallall.com/Data/Sites/1/media/images/cloud_truck.png
+
+![alt text](https://parallall.com/Data/Sites/1/media/images/cloud_truck.png)
 
 
-In this case study, we deployed pFaces/GBFP on the Amazon AWS as controller synthesis service.
+In this case study, we deployed pFaces-SymbolicControl on the Amazon AWS as controller synthesis service.
 
 Here we are showing a fleet of trucks that keep asking the online service for best control strategies. The service synthesizes controllers based on the truck situation and replies with a strategy in real-time.
 
@@ -32,5 +33,5 @@ Here we are showing a fleet of trucks that keep asking the online service for be
 
 More case studies and complete benchmarks can be found in the following papers of the tool:
 
-- Mahmoud Khaled and Majid Zamani. **pFaces: An Acceleration Ecosystem for Symbolic Control**. HSCC 2019
-- Mahmoud Khaled, Eric S Kim, Murat Arcak, and Majid Zamani. **Synthesis of Symbolic Controllers: A Parallelized and Sparsity-Aware Approach**. TACAS 2019.
+- Mahmoud Khaled and Majid Zamani. **[pFaces: An Acceleration Ecosystem for Symbolic Control](https://www.researchgate.net/publication/331135360_pFaces_An_Acceleration_Ecosystem_for_Symbolic_Control)**. HSCC 2019
+- Mahmoud Khaled, Eric S Kim, Murat Arcak, and Majid Zamani. **[Synthesis of Symbolic Controllers: A Parallelized and Sparsity-Aware Approach](https://www.researchgate.net/publication/331135461_Synthesis_of_Symbolic_Controllers_A_Parallelized_and_Sparsity-Aware_Approach)**. TACAS 2019.
