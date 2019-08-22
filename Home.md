@@ -18,7 +18,7 @@ We provide here a demo version of pFaces with the following limited functionalit
   - Kernel auto-tuning is disabled.
 
 Interessted users/developers can request exclusive non-redistributable EULA-covered access to a 
-fully functional version after contacting [Mahmoud Khaled](www.mahmoud-khaled.com) personally.
+fully functional version after contacting [Mahmoud Khaled](http://www.mahmoud-khaled.com) personally.
 
 
 # Kernels in pFaces
