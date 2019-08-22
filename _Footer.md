@@ -1,0 +1,1 @@
+All rights reserved to Parallall (2019).
