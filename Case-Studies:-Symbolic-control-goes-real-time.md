@@ -6,7 +6,7 @@ The kernel [pFaces-SymbolicControl](https://github.com/mkhaled87/pFaces-Symbolic
 
 In the the next video, we present a demo where the tool pFaces/GB_FP is used to drive, autonomously, a car in the high way. In the first video, the car should keep the lane and provide and adaptive cruise control behaviour. pFaces/GB_FP is used here as an online synthesis engine. A simulator (namely Udacity self-driving vehicle simulator) is used to simulate and visualize the vehicle.
 
-[![Online Self driving Car - Adaptive Cruise Control](http://img.youtube.com/vi/QYiokP8zClc/0.jpg)](https://www.youtube.com/watch?v=QYiokP8zClc "Online Self driving Car - Adaptive Cruise Control")
+[![Online Self driving Car - Adaptive Cruise Control](http://img.youtube.com/vi/QYiokP8zClc/167.jpg)](https://www.youtube.com/watch?v=QYiokP8zClc "Online Self driving Car - Adaptive Cruise Control")
 
 In this second video, we switch on the smart cruise control feature. This allows the vehicle to automatically move to a free lane if the current lane is blocked.
 
