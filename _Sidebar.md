@@ -1,11 +1,11 @@
-[Home](https://github.com/parallall/pFaces/wiki)
+[Home]()
 
-[Installation](https://github.com/parallall/pFaces/wiki/Installation)
+[Installation](Installation)
 
-[Documentation](https://github.com/parallall/pFaces/wiki/Documentation)
+[Documentation](Documentation)
 
-[Getting started](https://github.com/parallall/pFaces/wiki/Getting-Started)
+[Getting started](Getting-Started)
 
 [Kernels and Case Studies](Kernels-and-Case-Studies)
 
-[Known Issues](https://github.com/parallall/pFaces/wiki/Known-Issues)
+[Known Issues](Known-Issues)
