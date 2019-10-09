@@ -38,7 +38,7 @@ The kernel driver may also render the kernel's OpenCL codes based on the provide
 
 The OpenCL codes are used to implement data-parallel tasks. Upon launching the kernel in pFaces and after the driver configures the OpenCL codes, pFaces takes care of compiling the OpenCL code on the file to match the HW and the task. Then pFaces starts to execute a list of instructions provided by the driver. Such list specifies the order of execution between the task-parallel jobs and the data-parallel jobs, in pre-built C++ codes and the OpenCL codes just compiled on-the-fly. During the execution of the instruction, pFaces collects profiling info and later hand them to the user as a report.
 
-The following figure shows what an example kernel driver can do to run a parallel program.
+The following figure shows what an example kernel driver can do to run a parallel program. All the boxes in the diagram represent calls pFaces to achieve the required action.
 
 <p align="center">
   <img src="https://www.parallall.com/wp-content/uploads/2019/10/generic_parallel_program.png" />
