@@ -1,6 +1,5 @@
-pFaces is a generic Cloud-ready, multi-compute-platform, tool for accelerating parallel algorithms. 
-Although it is highly modular, the current functionality of pFaces targets the research area of the design and implementation of cyber-pysical systems. 
-pFaces is an acceleration enigne that works with kernels representing different use-cases. 
+pFaces is a generic Cloud-ready, multi-compute-platform accelerator for parallel programs. Although it is highly modular, the current functionality of pFaces targets the research area of the design and implementation of cyber-pysical systems. pFaces has an acceleration engine that works with kernels representing different use-cases. The kernel is developed by the user in C++ and OpenCL languages. The user controls the behavior of his developed kernel via text configuration files. 
+
 The main features of engine of pFaces are:
 
   - A task-independent engine allowing for extensible usage and  automated acceleration of any compue-intensive algorithm.
