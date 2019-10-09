@@ -20,7 +20,7 @@ A glue code is developed to collect the car state and sensor data and send them 
 
 ## Cloud-connected Online Controller Synthesis Service
 
-![alt text](https://parallall.com/Data/Sites/1/media/images/cloud_truck.png)
+![alt text](https://www.parallall.com/wp-content/uploads/2019/10/pFaces_truck_platoon.png)
 
 In this case study, we deployed pFaces-SymbolicControl on the Amazon AWS as controller synthesis service.
 
