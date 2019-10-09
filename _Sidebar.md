@@ -6,6 +6,6 @@
 
 [Getting started](https://github.com/parallall/pFaces/wiki/Getting-Started)
 
-[Kernels and Case Studies]
+[Kernels and Case Studies]()
 
 [Known Issues](https://github.com/parallall/pFaces/wiki/Known-Issues)
