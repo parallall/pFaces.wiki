@@ -22,7 +22,6 @@ A glue code is developed to collect the car state and sensor data and send them 
 
 ![alt text](https://parallall.com/Data/Sites/1/media/images/cloud_truck.png)
 
-
 In this case study, we deployed pFaces-SymbolicControl on the Amazon AWS as controller synthesis service.
 
 Here we are showing a fleet of trucks that keep asking the online service for best control strategies. The service synthesizes controllers based on the truck situation and replies with a strategy in real-time.
