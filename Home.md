@@ -1,12 +1,16 @@
-pFaces is a generic Cloud-ready, multi-compute-platform accelerator for parallel programs. Although it is highly modular, the current functionality of pFaces targets the research area of the design and implementation of cyber-pysical systems. pFaces has an acceleration engine that works with kernels representing different use-cases. The kernel is developed by the user in C++ and OpenCL languages. The user controls the behavior of his developed kernel via text configuration files. 
-
-pFaces consider a heterogenous model of compute platforms, as shown in the next figure. A hardware configuration (HWC) is a network of compute nodes. Compute nodes (CN) are containers of computing of compute devices. compute devices are responsible for running the kernels of pFaces and they can have various types. For example, a compute device can be a CPU with multiple cores, a GPU, or a HW-accelerator card. Each compute device contributes to the HWC by one or more processing elements (PE), such as cores inside CPUs. Each PE can run one or more thread of serial instructions.
+pFaces is a generic Cloud-ready, multi-compute-platform accelerator for parallel programs. It considers a heterogenous model of compute platforms, as shown in the next figure. A hardware configuration (HWC) is a network of compute nodes. Compute nodes (CN) are containers of computing of compute devices. compute devices are responsible for running the kernels of pFaces and they can have various types. For example, a compute device can be a CPU with multiple cores, a GPU, or a HW-accelerator card. Each compute device contributes to the HWC by one or more processing elements (PE), such as cores inside CPUs. Each PE can run one or more thread of serial instructions.
 
 <p align="center">
   <img src="https://www.parallall.com/wp-content/uploads/2019/08/pfaces_hetro_model.png" />
 </p>
 
-The main features of engine of pFaces are:
+pFaces has an acceleration engine that works accepts kernels representing the code to be accelerated. The kernel is developed by the user in C++ and OpenCL languages. pFaces comes with an SDK that users can use to develop the kernels independent of the pFaces accelerator. Once the kernel is developed, it can be passed to pFaces as a loadable object (a.k.a plugin) that is executed by pFaces on the HWC. The user can also control the behavior of his developed kernel via text configuration files without the need to modify the kernel object. The following figure shows the main components inside pFaces allowing loading the supplied kernel and running it in the HWC.
+
+<p align="center">
+  <img src="https://www.parallall.com/wp-content/uploads/2019/08/pfaces_structure.png" />
+</p>
+
+## Features of pFaces
 
   - A task-independent engine allowing for extensible usage and  automated acceleration of any compue-intensive algorithm.
   - Implemnts a hybrid MPI/OpenCL model targeting non-uniform clusters of heterogenous parallel compute devices, including: CPUs, GPUs and HW-accelerators.
