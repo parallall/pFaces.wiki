@@ -31,13 +31,11 @@ fully functional version after contacting [Mahmoud Khaled](http://www.mahmoud-kh
 
 
 # Kernels in pFaces
-Kernels in pFaces are developed in an extensible version of OpenCL using some inline pFaces-related extensions and C++ interfaces. 
-Any legacy OpenCL-kernel can be reimplemented to work with pFaces. 
-Kernels in pFaces can be injected with some special markup languages that can be controlled by a kernel driver. 
-A kernel driver is responsible for rendering the kernel to match the devices and the task under consideration and should be developed in C++. 
-Kernel files migh contain several OpenCL-functions and the kernel driver coordinates the exections as desired. 
-Afterwards, pFaces takes care of running the kernel using all targeted devices. 
+Kernels in pFaces are developed in C++ and an extensible version of OpenCL using some inline pFaces-related codes. Any legacy OpenCL kernel function can be reimplemented to work with pFaces. 
 
-## Acknowledgments
+The code in C++ is used to coordinate the execution of OpenCL codes, implement task-parallel C++ using threading, and communicate with pFaces. The compiled version of the C++ code is called the kernel driver.
+The kernel driver may also render the kernel's OpenCL codes based on the provided configuration files.
 
-We gratefully acknowledge the support of Intel, Xilinx, NVIDIA, and Amazon corporations. Some of the used HW configurations to test pFaces were donated by NVIDIA Corporation. Many FPGA boards (e.g., DE10-Pro) were donated by Intel Corporation to test the tool on FPGA boards. A paid access to Amazon-AWS for testing the tool on an EC2-F1 instance was provided by Xilinx Corporation. Many tests on the HW configurations in Amazon-AWS Cloud were provided through a grant from Amazon.
+The OpenCL codes are used to implement data-parallel tasks. Upon launching the kernel in pFaces and after the driver configures the OpenCL codes, pFaces takes care of compiling the OpenCL code on the file to match the HW and the task. Then pFaces starts to execute a list of instructions provided by the driver. Such list specifies the order of execution between the task-parallel jobs and the data-parallel jobs, in pre-built C++ codes and the OpenCL codes just compiled on-the-fly. During the execution of the instruction, pFaces collects profiling info and later hand them to the user as a report.
+
+
