@@ -23,7 +23,7 @@ pFaces is intended to be a commertial acceleration ecosystem.
 We provide here a demo version of pFaces with the following limited functionalities:
   - Running within a single compute-node. This means: you cannot use this demo version of pFaces within a cluster of multiple interconnected machines.
   - Running pFaces with one CPU, one GPU, or one HWA. Thios means: you cannot combine multiple devices to increase the number of processing elements. The targeted device can not have more than 20 compute units (e.g., 20 processor cores in an Intel CPU).
-  - We provide only binaries that are compatibale Ubuntu 16.04, Ubuntu 18.04, Windows 10, and Mac Mojave.
+  - We provide only binaries that are compatible Ubuntu 16.04, Ubuntu 18.04, Windows x64, and MacOS.
   - Kernel auto-tuning is disabled.
 
 Interessted users/developers can request exclusive non-redistributable EULA-covered access to a 
