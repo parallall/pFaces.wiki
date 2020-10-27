@@ -1,16 +1,16 @@
 ## Building from a Dockerfile
 
-	1- (see Docker installation guide for: [MacOS](https://docs.docker.com/docker-for-mac/install/), [Ubuntu Linux](https://docs.docker.com/engine/install/ubuntu/) or [Windows](https://docs.docker.com/docker-for-windows/install/)). Also, make sure to [configure Docker to use sufficient resources](https://docs.docker.com/config/containers/resource_constraints/) (e.g., enough CPU cores).
-	2- Download the Dockerfile locally in some directory (we create one here):
+1- (see Docker installation guide for: [MacOS](https://docs.docker.com/docker-for-mac/install/), [Ubuntu Linux](https://docs.docker.com/engine/install/ubuntu/) or [Windows](https://docs.docker.com/docker-for-windows/install/)). Also, make sure to [configure Docker to use sufficient resources](https://docs.docker.com/config/containers/resource_constraints/) (e.g., enough CPU cores).
+2- Download the Dockerfile locally in some directory (we create one here):
 ``` bash
 $ mkdir pFaces
 $ cd pFaces
 $ curl https://raw.githubusercontent.com/parallall/pFaces/master/Dockerfile -o Dockerfile```
-	3- Build the Docker image (don't forget the DOT at the end):
+3- Build the Docker image (don't forget the DOT at the end):
 ``` bash
 $ docker build -t pfaces/latest .
 ```
-	4- The building process will take proximately 10 minutes. During the build, you may receive some red-colored messages. They do not indicate errors, unless you receive an explicit red-colored error message. Once done, run the container and enter the interactive shell:
+4- The building process will take proximately 10 minutes. During the build, you may receive some red-colored messages. They do not indicate errors, unless you receive an explicit red-colored error message. Once done, run the container and enter the interactive shell:
 ``` bash
 $ docker run -it pfaces/latest
 ```
