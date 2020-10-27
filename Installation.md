@@ -22,6 +22,13 @@ $ docker build -t pfaces/latest .
 $ docker run -it pfaces/latest
 ```
 
+5- In the Docker image, we installed Oclgrind to simulate an OpenCL platform/device that utilizes all the CPU cores using threads. As we use Oclgrind inside Docker, pFaces commands **MUST** be preceded with the command: oclgrind. For example, to check available devices using Oclgrind and pFaces, run:
+
+``` bash
+/# oclgrind pfaces -CG -l
+```
+
+
 
 ## Installation from Linux/MacOS binaries
 
