@@ -34,7 +34,7 @@ $ docker run -it pfaces/latest
 
 1- Install the OpenCL drivers. You may consider the helper scripts in **pfaces-sdk/build-utils**.
 
-2- Download and unpack latest release of pFace from the [pFaces releases section](https://github.com/parallall/pFaces).
+2- Download and unpack [latest release](https://github.com/parallall/pFaces/releases/latest) of pFace.
 
 3- Run the install script (install.sh) in from a terminal using your preferred sh, bash or dash.
 
@@ -44,7 +44,7 @@ $ docker run -it pfaces/latest
 
 2- Make sure you have [latest MS Visual C++ libraries](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads).
 
-3- Download and unpack latest release of pFace from the [pFaces releases section](https://github.com/parallall/pFaces).
+3- Download and unpack [latest release](https://github.com/parallall/pFaces/releases/latest) of pFace.
 
 4- Run the install script (install.bat).
 
