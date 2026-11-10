@@ -4,9 +4,7 @@
 
 [Getting Started](Getting-Started)
 
-[Kernels and Case Studies](Kernels-and-Case-Studies)
-
-[Case Study: Real-Time Symbolic Control](Case-Studies:-Symbolic-control-goes-real-time)
+[Kernels & Ecosystem Tools](Kernels-and-Case-Studies)
 
 [Examples Repository](https://github.com/parallall/pFacesExamples)
 

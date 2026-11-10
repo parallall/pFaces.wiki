@@ -7,9 +7,3 @@ The following open-source projects use pFaces for parallel acceleration and demo
 - **[OmegaThreads](https://github.com/mkhaled87/pFaces-OmegaThreads)**: Parallel reactive synthesis from Linear Temporal Logic (ω-regular specifications).
 - **[SymbolicControl](https://github.com/mkhaled87/pFaces-SymbolicControl)**: Parallel automated symbolic abstraction and controller synthesis (including sparsity-aware fixed-point synthesis) for nonlinear dynamical systems.
 - **[pFacesExamples](https://github.com/parallall/pFacesExamples)**: Kickstart example kernels and minimal C++/OpenCL driver templates for learning pFaces.
-
-## Case Studies
-
-The following case studies demonstrate pFaces accelerating the kernels above on real-world benchmarks:
-
-- [Symbolic control goes real-time](Case-Studies:-Symbolic-control-goes-real-time)
