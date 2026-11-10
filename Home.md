@@ -1,46 +1,42 @@
-pFaces is a generic Cloud-ready, multi-compute-platform accelerator for parallel programs. It considers a heterogenous model of compute platforms, as shown in the next figure. A hardware configuration (HWC) is a network of compute nodes. Compute nodes (CN) are containers of computing of compute devices. compute devices are responsible for running the kernels of pFaces and they can have various types. For example, a compute device can be a CPU with multiple cores, a GPU, or a HW-accelerator card. Each compute device contributes to the HWC by one or more processing elements (PE), such as cores inside CPUs. Each PE can run one or more thread of serial instructions.
+pFaces is a generic, cloud-ready, multi-compute-platform accelerator for parallel programs. It models a heterogeneous compute environment, as shown in the next figure. A hardware configuration (HWC) is a network of compute nodes (CN), where each compute node contains one or more compute devices. Compute devices execute the kernels of pFaces and can have various types—for example, a multi-core CPU, a GPU, or a hardware accelerator (HWA) card. Each compute device contributes one or more processing elements (PE), such as CPU cores or GPU compute units, and each PE can run one or more threads of serial instructions.
 
 <p align="center">
-  <img src="https://www.parallall.com/wp-content/uploads/2019/08/pfaces_hetro_model.png" />
+  <img src="https://raw.githubusercontent.com/parallall/pFaces/master/images/pfaces_hetro_model.png" alt="pFaces heterogeneous compute model" />
 </p>
 
-pFaces has an acceleration engine that works accepts kernels representing the code to be accelerated. The kernel is developed by the user in C++ and OpenCL languages. pFaces comes with an SDK that users can use to develop the kernels independent of the pFaces accelerator. Once the kernel is developed, it can be passed to pFaces as a loadable object (a.k.a plugin) that is executed by pFaces on the HWC. The user can also control the behavior of his developed kernel via text configuration files without the need to modify the kernel object. The following figure shows the main components inside pFaces allowing loading the supplied kernel and running it in the HWC.
+pFaces provides an acceleration engine that accepts kernels representing the algorithm to be accelerated. Users develop kernels in C++ and OpenCL using the bundled pFaces SDK (`pfaces-sdk`), independently of the pFaces runtime binary. Once built, a kernel is passed to pFaces as a loadable shared library (`.driver` / `.dll` / `.dylib` plugin) and executed across the HWC. Users can control kernel behavior via text configuration files (`.cfg`) without modifying or recompiling the kernel binary. The following figure illustrates the main components inside pFaces for loading a kernel and executing it on the HWC.
 
 <p align="center">
-  <img src="https://www.parallall.com/wp-content/uploads/2019/08/pfaces_structure.png" />
+  <img src="https://raw.githubusercontent.com/parallall/pFaces/master/images/pfaces_structure.png" alt="pFaces internal architecture" />
 </p>
 
 ## Features of pFaces
 
-  - A task-independent engine allowing for extensible usage and  automated acceleration of any compue-intensive algorithm.
-  - Implemnts a hybrid MPI/OpenCL model targeting non-uniform clusters of heterogenous parallel compute devices, including: CPUs, GPUs and HW-accelerators.
-  - Automated identification and utilization of node-level computation power and memory matching the case under acceleration.
-  - Supports for automated online compilation of source kernels to match and utilize the features of underlying processing power of executing devices.
-  - Customizable logging engine.
-  - Native support for Linux, Windows and MacOS operating systems.
+  - A task-independent engine enabling extensible usage and automated acceleration of compute-intensive algorithms.
+  - Implements a hybrid MPI/OpenCL model targeting non-uniform clusters of heterogeneous parallel compute devices, including CPUs, GPUs, and hardware accelerators.
+  - Automated identification and utilization of node-level computation power and memory matching the case under acceleration, including on-the-fly kernel auto-tuning (`-t` / `-ta`).
+  - Automated online compilation of OpenCL source kernels to match and utilize the underlying hardware features of executing devices.
+  - Customizable logging and profiling engine.
+  - Native cross-platform support for Linux (`x86_64` and `aarch64` / ARM64), macOS (`arm64` / Apple Silicon), and Windows.
 
-pFaces is intended to be a commertial acceleration ecosystem.
-We provide here a demo version of pFaces with the following limited functionalities:
-  - Running within a single compute-node. This means: you cannot use this demo version of pFaces within a cluster of multiple interconnected machines.
-  - Running pFaces with one CPU, one GPU, or one HWA. Thios means: you cannot combine multiple devices to increase the number of processing elements. The targeted device can not have more than 20 compute units (e.g., 20 processor cores in an Intel CPU).
-  - We provide only binaries that are compatible Ubuntu 16.04, Ubuntu 18.04, Windows x64, and MacOS.
-  - Kernel auto-tuning is disabled.
+pFaces is intended to be a commercial acceleration ecosystem.
+Pre-built releases of pFaces (`v1.5`) ship with a demo license carrying the following limitations:
+  - Running within a single compute node (distributed multi-node MPI execution is disabled).
+  - Targeting a single CPU or GPU device per run (combining multiple devices and targeting dedicated hardware accelerators via `-H` are disabled, and the targeted device may have at most 50 processing elements / compute units).
+  - Pre-built binaries are provided on the [GitHub Releases](https://github.com/parallall/pFaces/releases) page for Linux (`x86_64` and `aarch64`), macOS (`arm64`), and Windows.
 
-Interessted users/developers can request exclusive non-redistributable EULA-covered access to a 
-fully functional version after contacting [Mahmoud Khaled](http://www.mahmoud-khaled.com) personally.
-
+Interested users and developers can request exclusive EULA-covered access to a full version by contacting [M. Khaled Mahmoud](https://github.com/mkhaled87).
 
 # Kernels in pFaces
-Kernels in pFaces are developed in C++ and an extensible version of OpenCL using some inline pFaces-related codes. Any legacy OpenCL kernel function can be reimplemented to work with pFaces. 
 
-The code in C++ is used to coordinate the execution of OpenCL codes, implement task-parallel C++ using threading, and communicate with pFaces. The compiled version of the C++ code is called the kernel driver.
-The kernel driver may also render the kernel's OpenCL codes based on the provided configuration files.
+Kernels in pFaces are developed in C++ and renderable OpenCL using pFaces SDK APIs (`pfaces-sdk`). Any existing OpenCL kernel function can be wrapped to run within pFaces.
 
-The OpenCL codes are used to implement data-parallel tasks. Upon launching the kernel in pFaces and after the driver configures the OpenCL codes, pFaces takes care of compiling the OpenCL code on the file to match the HW and the task. Then pFaces starts to execute a list of instructions provided by the driver. Such list specifies the order of execution between the task-parallel jobs and the data-parallel jobs, in pre-built C++ codes and the OpenCL codes just compiled on-the-fly. During the execution of the instruction, pFaces collects profiling info and later hand them to the user as a report.
+The C++ driver coordinates OpenCL kernel execution, implements task-parallel host routines using threads, and communicates with the pFaces runtime. It can also specialize/render OpenCL kernel templates at runtime based on user-supplied configuration files.
 
-The following figure shows what an example kernel driver can do to run a parallel program. All the boxes in the diagram represent calls pFaces to achieve the required action.
+The OpenCL code implements the data-parallel tasks. After loading the kernel driver and rendering its OpenCL sources, pFaces compiles the OpenCL kernels on-the-fly for the selected hardware devices and executes the scheduled list of host task-parallel jobs, device data-parallel jobs, and cross-device synchronization points. During execution, pFaces collects timing and data-transfer metrics and prints a profiling report upon completion.
+
+The following figure outlines the execution flow of a generic parallel program orchestrated through pFaces. All blocks represent API calls and runtime actions handled through pFaces.
 
 <p align="center">
-  <img src="https://www.parallall.com/wp-content/uploads/2019/10/generic_parallel_program.png" />
+  <img src="https://raw.githubusercontent.com/parallall/pFaces/master/images/generic_parallel_program.png" alt="Generic parallel program execution flow in pFaces" />
 </p>
-
