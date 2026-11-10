@@ -2,12 +2,12 @@
 
 [Installation](Installation)
 
-[Getting started](Getting-Started)
-
-[Your First Kernel](Your-first-Kernel)
+[Getting Started](Getting-Started)
 
 [Kernels and Case Studies](Kernels-and-Case-Studies)
 
-[Documentation](Documentation)
+[Case Study: Real-Time Symbolic Control](Case-Studies:-Symbolic-control-goes-real-time)
 
-[Known Issues](Known-Issues)
+[Examples Repository](https://github.com/parallall/pFacesExamples)
+
+[Releases](https://github.com/parallall/pFaces/releases)

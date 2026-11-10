@@ -1,29 +1,36 @@
-The following list of commands show kickstart examples that makes you familiar with pFaces.
-We assue you already installed pFaces.
-We assume you can start a terminal session ond change the directory to the one built kernel like the ones in the previous section.
-For example, we assume you also downloaded and installed the kernel [AMYTISS](https://github.com/mkhaled87/pFaces-AMYTISS).
+The following commands provide kickstart examples to get familiar with the `pfaces` CLI.
+These examples assume you have already installed `pFaces` (so `pfaces` is on your `PATH`), built a kernel such as [AMYTISS](https://github.com/mkhaled87/pFaces-AMYTISS), and run the commands from the directory containing that kernel pack (or pass `@/path/to/kernel-pack` in `-k`).
 
-### Show the help menu:
-```
-./pfaces -h
-```
+More ready-to-run kickstart examples are available in the [pFacesExamples repository](https://github.com/parallall/pFacesExamples).
 
-### List all availble CPU/GPU/HW-Accelerator devices:
-```
-./pfaces -CGH -l
+### Show the help menu
+
+```bash
+pfaces -h
 ```
 
-### Run and profile the (gpu) version of the kernel (AMYTISS) with an example config file in device from the list all GPUs:
-```
-./pfaces -G -k amytiss.gpu -cfg path/to/config.cfg -p -d 1
+### List all available CPU, GPU, and hardware accelerator devices
+
+```bash
+pfaces -CGH -l
 ```
 
-### Run and profile the kernel (AMYTISS) with an example config file in devices #1 and #2 from all CPU/GPU devices, use host-side memory, and tune the kernel on-the-fly before execution:
-```
-./pfaces -CG -t -k amytiss -cfg path/to/config.cfg -p -d 1,2 -hm
+### Run and profile a GPU kernel with a configuration file on device `#1`
+
+```bash
+pfaces -G -k amytiss.gpu -cfg path/to/config.cfg -p -d 1
 ```
 
-### Run and profile the (cpu) version of the kernel (AMYTISS) with two devices #1 and #2 from all CPU devices using a static job distribution 78% to 22%:
+### Run and profile using host-pinned shared memory (`-hm`) and on-the-fly kernel auto-tuning (`-t`)
+
+*(Targeting multiple devices such as `-d 1,2` requires a multi-device license; with the pre-built demo license, use `-d 1` to target a single CPU or GPU device.)*
+
+```bash
+pfaces -CG -t -k amytiss -cfg path/to/config.cfg -p -d 1,2 -hm
 ```
-./pfaces -C -k amytiss.cpu -cfg path/to/config.cfg -p -d 1,2 -f 0.78,0.22
+
+### Run a CPU kernel across two devices with a fixed load-distribution ratio (`78%` / `22%`)
+
+```bash
+pfaces -C -k amytiss.cpu -cfg path/to/config.cfg -p -d 1,2 -f 0.78,0.22
 ```

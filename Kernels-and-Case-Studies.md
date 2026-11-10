@@ -1,13 +1,15 @@
-## Kernels 
-The following are open-source software tools that use pFaces for acceleration. Users can benifit from those tools to have an idea how pFaces work:
+## Kernels & Ecosystem Tools
 
-- [AMYTISS](https://github.com/mkhaled87/pFaces-AMYTISS): A pFaces's kernel on for parallel automated controller synthesis for large-scale stochastic systems.
-- [PIRK](https://github.com/alexdevonport/pfaces-pirk): A utility for parallel computation of interval overapproximations to reachable sets of nonlinear control systems.
-We will be contiously priding examples on using pFaces in this repo.
-- [SymbolicControl](https://github.com/mkhaled87/pFaces-SymbolicControl): A pFaces's kernel on for parallel automated controller synthesis for general non-linear systems.
+The following open-source projects use pFaces for parallel acceleration and demonstrate how kernels and drivers are built with `pfaces-sdk`:
 
-## Case Studies 
+- **[AMYTISS](https://github.com/mkhaled87/pFaces-AMYTISS)**: A pFaces kernel for parallel automated controller synthesis of large-scale stochastic systems.
+- **[PIRK](https://github.com/mkhaled87/pFaces-PIRK)** *(originally developed at [alexdevonport/pfaces-pirk](https://github.com/alexdevonport/pfaces-pirk))*: A parallel utility for computing interval over-approximations of reachable sets for continuous-time nonlinear control systems.
+- **[OmegaThreads](https://github.com/mkhaled87/pFaces-OmegaThreads)**: Parallel reactive synthesis from Linear Temporal Logic (ω-regular specifications).
+- **[SymbolicControl](https://github.com/mkhaled87/pFaces-SymbolicControl)**: Parallel automated symbolic abstraction and controller synthesis (including sparsity-aware fixed-point synthesis) for nonlinear dynamical systems.
+- **[pFacesExamples](https://github.com/parallall/pFacesExamples)**: Kickstart example kernels and minimal C++/OpenCL driver templates for learning pFaces.
 
-The following are some interesting case studies for using pFaces with the above kernels:
+## Case Studies
 
-- [Symbolic control goes real-time](https://github.com/parallall/pFaces/wiki/Case-Studies:-Symbolic-control-goes-real-time)
+The following case studies demonstrate pFaces accelerating the kernels above on real-world benchmarks:
+
+- [Symbolic control goes real-time](Case-Studies:-Symbolic-control-goes-real-time)
